@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SPIDER">
+<title>SPIDER CENTER</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2f5;--surface:#fff;--ink:#14212b;--mute:#5d6b76;--line:#d5dde3;--red:#d7263d;--redtxt:#fff;--chip:#14212b;--chiptxt:#fff;--ok:#12805c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f171d;--surface:#18232b;--ink:#eaf0f4;--mute:#93a3ae;--line:#2a3944;--red:#ff4d63;--redtxt:#14212b;--chip:#eaf0f4;--chiptxt:#14212b;--ok:#4cd6a1}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f171d;--surface:#18232b;--ink:#eaf0f4;--mute:#93a3ae;--line:#2a3944;--red:#ff4d63;--redtxt:#14212b;--chip:#eaf0f4;--chiptxt:#14212b;--ok:#4cd6a1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--bg);padding:10px 14px 12px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sp{width:42px;height:42px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}.sp svg{width:30px;height:30px}.name b{display:block;font-size:19px;letter-spacing:2px;font-weight:800;direction:ltr;text-align:right}.name b span{font-weight:500;color:var(--red)}
+.name{flex:1;font-weight:800;font-size:19px;line-height:1.1}
+.name small{display:block;font-weight:400;font-size:12px;opacity:.7}
+.search{width:100%;padding:11px 14px;border:0;border-radius:22px;background:var(--surface);color:var(--ink);font:inherit}
+main{max-width:960px;margin:0 auto;padding:12px 14px 90px}
+.hero{background:linear-gradient(135deg,#d7263d,#7d0f20);color:#fff;border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero h1{margin:0;font-size:24px;line-height:1.25;font-weight:800}
+.hero p{margin:4px 0 0;font-size:14px}
+.cd{background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 10px;text-align:center;font-weight:800;font-size:18px;min-width:96px;direction:ltr}
+.cd small{display:block;font-size:11px;font-weight:400;direction:rtl}
+.perks{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.perks span{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:6px 0 10px}
+.cat{background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;min-width:64px}
+.cat i{font-style:normal;width:58px;height:58px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-size:26px}
+.cat[aria-pressed="true"] i{border-color:var(--red)}
+.cat[aria-pressed="true"]{font-weight:800}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}
+.bar h2{margin:0;font-size:18px}
+.bar select{padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.pic{height:110px;background:var(--bg);display:grid;place-items:center;font-size:50px;cursor:pointer;border:0;width:100%;color:inherit}
+.off{position:absolute;top:8px;right:8px;background:var(--red);color:var(--redtxt);font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px}
+.hrt{position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:var(--surface);color:var(--mute);font-size:17px}
+.hrt[aria-pressed="true"]{color:var(--red)}
+.inf{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
+.inf h3{margin:0;font-size:14px;font-weight:500;line-height:1.4}
+.meta{font-size:12px;color:var(--mute)}
+.pr{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.price{font-weight:800;font-size:16px;color:var(--red)}
+.old{text-decoration:line-through;color:var(--mute);font-size:12px}
+.add{background:var(--ink);color:var(--bg);border-radius:8px;padding:8px;font-weight:500;margin-top:auto}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;color:var(--mute);padding:8px 0 6px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+nav button b{font-size:21px;font-weight:400}
+nav button[aria-current="page"]{color:var(--red);font-weight:800}
+nav em{position:absolute;top:2px;right:50%;margin-right:-22px;background:var(--red);color:var(--redtxt);font-style:normal;font-size:11px;border-radius:9px;padding:0 6px;font-weight:800}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:8}
+#ov.on{display:block}
+#drawer,#sheet{position:fixed;background:var(--surface);z-index:9;display:flex;flex-direction:column;padding:16px;transition:transform .25s}
+#drawer{top:0;bottom:0;left:0;width:min(440px,100%);transform:translateX(-100%);padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#sheet{left:0;right:0;bottom:0;max-height:80%;border-radius:18px 18px 0 0;transform:translateY(100%);padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:600px;margin:0 auto;overflow-y:auto}
+#drawer.on,#sheet.on{transform:none}
+@media(prefers-reduced-motion:reduce){#drawer,#sheet{transition:none}}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.dh h2{margin:0;font-size:20px}
+.x{background:none;color:var(--ink);font-size:26px}
+#body{flex:1;overflow-y:auto;margin-top:6px}
+.ship{background:var(--bg);border-radius:10px;padding:10px;font-size:14px;margin:6px 0}
+.trk{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.trk div{height:100%;background:var(--ok)}
+.row{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .n{flex:1;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:800}
+.ln{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+.ln.t{font-weight:800;font-size:19px;border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.f{display:grid;gap:8px;margin:10px 0}
+.f input{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.cp{display:flex;gap:8px}
+.cp button{background:var(--ink);color:var(--bg);border-radius:8px;padding:0 16px}
+h4{margin:12px 0 6px;font-size:16px}
+.pm{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer;background:var(--bg)}
+.pm.on{border-color:var(--red)}
+.pm input{accent-color:var(--red);width:18px;height:18px}
+.pm span{flex:1;font-size:15px}
+.pm small{display:block;color:var(--mute);font-size:12px}
+.note{background:var(--bg);border-radius:8px;padding:9px;font-size:13px;margin:0 0 8px}
+.buy{background:var(--red);color:var(--redtxt);border-radius:10px;padding:13px;font-weight:800;font-size:17px;margin-top:8px;width:100%;display:block;text-align:center;text-decoration:none}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:0}
+.done{text-align:center;padding:24px 8px}
+#splash{position:fixed;inset:0;background:#0f171d;z-index:20;display:grid;place-items:center;transition:opacity .4s}
+.sb{text-align:center;color:#fff;animation:pop .7s ease-out}.sb .badge{width:108px;height:108px;border-radius:30px;background:#d7263d;display:grid;place-items:center;margin:0 auto 22px}.sb .badge svg{width:78px;height:78px}.sb b{display:block;font-size:36px;letter-spacing:8px;font-weight:800;direction:ltr;padding-left:8px}.sb span{display:block;font-size:15px;letter-spacing:14px;color:#ff6b7d;direction:ltr;padding-left:14px;margin-top:2px}.sb small{display:block;margin-top:18px;font-size:13px;opacity:.6}@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}.strip .card{flex:0 0 156px}
+#splash.off{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#splash{transition:none}.sb{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sl" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 27L50 15L58 17M39 32L56 29L60 36M39 38L55 44L57 54M37 43L47 54L45 61M26 27L14 15L6 17M25 32L8 29L4 36M25 38L9 44L7 54M27 43L17 54L19 61"/></g><ellipse cx="32" cy="38" rx="8" ry="11" fill="currentColor"/><circle cx="32" cy="24" r="6" fill="currentColor"/></symbol></svg>
+<div id="splash"><div class="sb"><div class="badge"><svg viewBox="0 0 64 64"><use href="#sl"/></svg></div><b>SPIDER</b><span>CENTER</span><small>حاسبات وشبكات وكاميرات وألعاب</small></div></div>
+<header>
+  <div class="top"><div class="sp"><svg viewBox="0 0 64 64"><use href="#sl"/></svg></div><div class="name"><b dir="ltr">SPIDER <span>CENTER</span></b><small>حاسبات وشبكات وكاميرات وألعاب</small></div></div>
+  <input class="search" id="q" type="search" placeholder="دوّر على لابتوب، سماعة، بلايستيشن...">
+</header>
+<main id="main"></main>
+<nav>
+  <button data-v="home" aria-current="page"><b>🏠</b>الرئيسية</button>
+  <button data-v="wish"><b>♡</b>المفضلة</button>
+  <button id="nc"><b>🛒</b>السلة<em id="cnt">0</em></button>
+  <button id="wa"><b>💬</b>تواصل</button>
+</nav>
+<div id="ov"></div>
+<aside id="drawer" aria-label="السلة"><div class="dh"><h2>سلة التسوق</h2><button class="x" data-x aria-label="إغلاق">×</button></div><div id="body"></div></aside>
+<aside id="sheet" aria-label="تفاصيل المنتج"></aside>
+<script>
+var WA="9647700000000",FREE=300000,FEE=5000;
+var PAY=[
+["cod","الدفع عند الاستلام","ادفع للمندوب كاش وقت التسليم",""],
+["zain","زين كاش","حوّل على الرقم 07800000000 وارسل صورة الوصل","07800000000"],
+["qi","كي كارد (Qi Card)","حوّل على الحساب 0000 0000 0000 وارسل صورة الوصل","0000 0000 0000"],
+["card","ماستر كارد / فيزا","نرسل لك رابط دفع آمن على واتساب بعد التأكيد",""]];
+var P=[
+{id:1,c:"حاسبات",n:"لابتوب Core i5 - رام 16 - SSD 512",s:"شاشة 15.6 بوصة، ضمان سنة",p:725000,o:790000,r:4.7,k:128,i:"💻"},
+{id:2,c:"حاسبات",n:"لابتوب ألعاب Core i7 - RTX",s:"رام 32GB، شاشة 144Hz",p:1450000,o:1600000,r:4.8,k:54,i:"🎮"},
+{id:3,c:"حاسبات",n:"كمبيوتر مكتبي مع شاشة 24",s:"Core i5، SSD 512",p:640000,r:4.5,k:73,i:"🖥️"},
+{id:4,c:"راوترات",n:"راوتر WiFi 6 ثنائي النطاق",s:"سرعة حتى 3000 ميغا",p:95000,o:120000,r:4.6,k:310,i:"📶"},
+{id:5,c:"راوترات",n:"راوتر 4G يشتغل بشريحة",s:"يدعم 32 جهاز",p:70000,r:4.4,k:205,i:"📡"},
+{id:6,c:"راوترات",n:"مقوّي إشارة WiFi",s:"يغطي بيت من طابقين",p:35000,o:45000,r:4.3,k:420,i:"🔁"},
+{id:7,c:"كاميرات",n:"كاميرا مراقبة خارجية 4MP",s:"رؤية ليلية، مقاومة للماء",p:48000,o:60000,r:4.6,k:260,i:"📹"},
+{id:8,c:"كاميرات",n:"طقم 4 كاميرات مع جهاز تسجيل",s:"التركيب متوفر بالسعر",p:260000,o:310000,r:4.8,k:97,i:"🎥"},
+{id:9,c:"كاميرات",n:"كاميرا WiFi داخلية",s:"تحكم من الموبايل",p:32000,r:4.5,k:380,i:"🔍"},
+{id:10,c:"بليات",n:"بلية USB 128GB",s:"سرعة قراءة عالية",p:12000,o:15000,r:4.5,k:640,i:"🔌"},
+{id:11,c:"بليات",n:"بلية USB 64GB",s:"USB 3.0",p:8000,r:4.4,k:720,i:"💾"},
+{id:12,c:"بليات",n:"ذاكرة مايكرو SD 128GB",s:"مناسبة للكاميرات",p:15000,o:19000,r:4.7,k:515,i:"🗂️"},
+{id:13,c:"تجميعات",n:"تجميعة ألعاب Ryzen 5 + RTX 4060",s:"رام 16GB، SSD 512، كيس RGB",p:1150000,o:1250000,r:4.9,k:41,i:"🧩"},
+{id:14,c:"تجميعات",n:"تجميعة Core i7 + RTX 4070 للمونتاج",s:"رام 32GB، SSD 1TB",p:1850000,r:4.8,k:22,i:"🧩"},
+{id:15,c:"تجميعات",n:"تجميعة مكتبية Core i5 للشغل",s:"رام 16GB، SSD 256",p:520000,o:560000,r:4.6,k:64,i:"🧩"},
+{id:16,c:"قطع كمبيوتر",n:"كرت شاشة RTX 4060 8GB",s:"مروحتين، ضمان سنتين",p:480000,r:4.8,k:36,i:"⚙️"},
+{id:17,c:"قطع كمبيوتر",n:"معالج Ryzen 5 5600",s:"6 أنوية، مع مبرد",p:140000,o:155000,r:4.8,k:58,i:"⚙️"},
+{id:18,c:"قطع كمبيوتر",n:"رام DDR4 16GB",s:"سرعة 3200MHz",p:55000,o:62000,r:4.6,k:140,i:"⚙️"},
+{id:19,c:"قطع كمبيوتر",n:"مزود طاقة 650W",s:"شهادة 80+ برونز",p:65000,r:4.5,k:77,i:"⚙️"},
+{id:20,c:"أقراص",n:"SSD NVMe 512GB",s:"قراءة حتى 3500MB/s",p:60000,o:70000,r:4.7,k:210,i:"💽"},
+{id:21,c:"أقراص",n:"SSD NVMe 1TB",s:"قراءة حتى 3500MB/s",p:105000,r:4.7,k:150,i:"💽"},
+{id:22,c:"أقراص",n:"هارد خارجي 1TB",s:"USB 3.0، حجم جيب",p:75000,o:85000,r:4.5,k:180,i:"💽"},
+{id:23,c:"ماوس",n:"ماوس ألعاب RGB",s:"دقة 12000 DPI",p:25000,o:32000,r:4.5,k:230,i:"🖱️"},
+{id:24,c:"ماوس",n:"ماوس لاسلكي هادئ",s:"بطارية تدوم سنة",p:12000,r:4.4,k:410,i:"🖱️"},
+{id:25,c:"كيبورد",n:"كيبورد ميكانيكي RGB",s:"سويتشات زرقاء",p:45000,o:55000,r:4.6,k:190,i:"⌨️"},
+{id:26,c:"كيبورد",n:"كيبورد لاسلكي",s:"بلوتوث وUSB",p:18000,r:4.3,k:260,i:"⌨️"},
+{id:27,c:"سماعات",n:"سماعة ألعاب مع مايك",s:"صوت محيطي 7.1",p:40000,o:50000,r:4.6,k:170,i:"🎧"},
+{id:28,c:"سماعات",n:"سماعة بلوتوث لاسلكية",s:"عزل ضوضاء، بطارية 30 ساعة",p:30000,r:4.4,k:300,i:"🎧"},
+{id:29,c:"بلايستيشن",n:"جهاز PlayStation 5",s:"مع يد تحكم وكيبل",p:750000,o:800000,r:4.9,k:88,i:"🕹️"},
+{id:30,c:"بلايستيشن",n:"يد تحكم DualSense",s:"لجهاز PS5",p:85000,r:4.8,k:120,i:"🎮"},
+{id:31,c:"بلايستيشن",n:"سماعة PS5 لاسلكية",s:"مايك مدمج",p:90000,r:4.5,k:45,i:"🎧"}];
+var ICO={"الكل":"✨","حاسبات":"💻","تجميعات":"🧩","قطع كمبيوتر":"⚙️","أقراص":"💽","ماوس":"🖱️","كيبورد":"⌨️","سماعات":"🎧","بلايستيشن":"🕹️","راوترات":"📶","كاميرات":"📹","بليات":"🔌"};
+var st={v:"home",cat:"الكل",sort:"new",cart:{},wish:{},cp:0,pay:"cod"};
+var $=function(i){return document.getElementById(i)};
+var fmt=function(n){return Math.round(n).toLocaleString("ar-IQ")+" د.ع"};
+var pid=function(i){return P.filter(function(x){return x.id==i})[0]};
+function card(x){var d=x.o?Math.round((1-x.p/x.o)*100):0;
+return '<div class="card">'+(d?'<span class="off">-'+d+'%</span>':'')+'<button class="hrt" data-h="'+x.id+'" aria-pressed="'+!!st.wish[x.id]+'" aria-label="مفضلة">'+(st.wish[x.id]?'♥':'♡')+'</button><button class="pic" data-d="'+x.id+'" aria-label="التفاصيل">'+x.i+'</button><div class="inf"><h3>'+x.n+'</h3><div class="meta">★ '+x.r+' · بيع '+x.k+'</div><div class="pr"><span class="price">'+fmt(x.p)+'</span>'+(x.o?'<span class="old">'+fmt(x.o)+'</span>':'')+'</div><button class="add" data-a="'+x.id+'">أضف للسلة</button></div></div>'}
+function items(){var q=$("q").value.trim(),r=P.filter(function(x){return(st.v==="wish"?st.wish[x.id]:(st.cat==="الكل"||x.c===st.cat))&&x.n.indexOf(q)>-1});
+if(st.sort==="lo")r.sort(function(a,b){return a.p-b.p});if(st.sort==="hi")r.sort(function(a,b){return b.p-a.p});if(st.sort==="rt")r.sort(function(a,b){return b.r-a.r});if(st.sort==="sell")r.sort(function(a,b){return b.k-a.k});return r}
+function home(){var h="";
+if(st.v==="home"){h+='<div class="hero"><div><h1>تخفيضات الشتاء</h1><p>خصم يصل 25% على أجهزة مختارة</p></div><div class="cd"><small>ينتهي بعد</small><span id="cd"></span></div></div><div class="perks"><span>🚚 توصيل مجاني فوق '+fmt(FREE)+'</span><span>🛡️ ضمان على كل الأجهزة</span><span>🔧 تركيب وصيانة</span></div><div class="cats">'+Object.keys(ICO).map(function(c){return '<button class="cat" data-c="'+c+'" aria-pressed="'+(c===st.cat)+'"><i>'+ICO[c]+'</i>'+c+'</button>'}).join("")+'</div>'}
+if(st.v==="home"&&st.cat==="الكل"&&!$("q").value.trim()){h+='<div class="bar"><h2>الأكثر مبيعاً</h2></div><div class="strip">'+P.slice().sort(function(a,b){return b.k-a.k}).slice(0,6).map(card).join("")+'</div>'}
+var r=items();h+='<div class="bar"><h2>'+(st.v==="wish"?"مفضلتك":"منتجات "+(st.cat==="الكل"?"سبايدر":st.cat))+'</h2><select id="so" aria-label="ترتيب"><option value="new">الأحدث</option><option value="sell">الأكثر مبيعاً</option><option value="rt">الأعلى تقييماً</option><option value="lo">الأرخص</option><option value="hi">الأغلى</option></select></div><div class="grid">'+(r.length?r.map(card).join(""):'<div class="empty">'+(st.v==="wish"?"ما عندك منتجات بالمفضلة. اضغط ♡ على أي منتج.":"ما لقينا منتج بهذا الاسم. جرّب كلمة ثانية.")+'</div>')+'</div>';
+$("main").innerHTML=h;if($("so"))$("so").value=st.sort;tick()}
+function tick(){var e=$("cd");if(!e)return;var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.floor((m-n)/1000),p=function(v){return String(v).padStart(2,"0")};e.textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+setInterval(tick,1000);
+function sub(){return Object.keys(st.cart).reduce(function(s,k){return s+pid(k).p*st.cart[k]},0)}
+function count(){var c=Object.keys(st.cart).reduce(function(s,k){return s+st.cart[k]},0);$("cnt").textContent=c;$("cnt").style.display=c?"block":"none"}
+function cartView(){var ks=Object.keys(st.cart);if(!ks.length){$("body").innerHTML='<div class="empty">السلة فارغة. أضف منتج من القائمة.</div>';return}
+var s=sub(),dis=s*st.cp,fee=s>=FREE?0:FEE,t=s-dis+fee,left=FREE-s;
+$("body").innerHTML='<div class="ship">'+(left>0?'أضف بـ '+fmt(left)+' حتى يصير التوصيل مجاني':'🎉 توصيلك مجاني')+'<div class="trk"><div style="width:'+Math.min(100,s/FREE*100)+'%"></div></div></div>'+
+ks.map(function(k){var p=pid(k);return '<div class="row"><div class="n">'+p.n+'<br><b>'+fmt(p.p)+'</b></div><div class="qty"><button data-m="'+k+'" aria-label="نقص">−</button><span>'+st.cart[k]+'</span><button data-p="'+k+'" aria-label="زيادة">+</button></div></div>'}).join("")+
+'<h4>كود الخصم</h4><div class="cp"><input id="cc" placeholder="مثال: SPIDER10" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"><button data-cp>تطبيق</button></div><p class="err" id="ce">'+(st.cp?'<span style="color:var(--ok)">تم تفعيل خصم 10%</span>':'')+'</p>'+
+'<div class="f"><input id="nm" placeholder="الاسم"><input id="ph" type="tel" inputmode="tel" placeholder="رقم الموبايل"><input id="ad" placeholder="العنوان (المحافظة، المنطقة، أقرب نقطة دالة)"></div>'+
+'<h4>طريقة الدفع</h4>'+PAY.map(function(m){return '<label class="pm'+(st.pay===m[0]?' on':'')+'"><input type="radio" name="pay" value="'+m[0]+'"'+(st.pay===m[0]?' checked':'')+'><span>'+m[1]+'<small>'+m[2]+'</small></span></label>'}).join("")+
+'<div class="ln"><span>المجموع الفرعي</span><span>'+fmt(s)+'</span></div>'+(dis?'<div class="ln"><span>الخصم</span><span>-'+fmt(dis)+'</span></div>':'')+'<div class="ln"><span>التوصيل</span><span>'+(fee?fmt(fee):'مجاني')+'</span></div><div class="ln t"><span>الإجمالي</span><span>'+fmt(t)+'</span></div><p class="err" id="er"></p><button class="buy" id="buy">تأكيد الطلب</button>'}
+function show(o,w){$("ov").classList.toggle("on",o);$("drawer").classList.toggle("on",o&&w==="d");$("sheet").classList.toggle("on",o&&w==="s")}
+function detail(x){var d=x.o?Math.round((1-x.p/x.o)*100):0;$("sheet").innerHTML='<div class="dh"><h2>'+x.n+'</h2><button class="x" data-x aria-label="إغلاق">×</button></div><div class="pic" style="height:140px;font-size:70px;border-radius:12px;margin:10px 0;cursor:default">'+x.i+'</div><div class="pr"><span class="price" style="font-size:22px">'+fmt(x.p)+'</span>'+(x.o?'<span class="old">'+fmt(x.o)+'</span><span class="off" style="position:static">-'+d+'%</span>':'')+'</div><p class="meta">★ '+x.r+' · بيع '+x.k+' قطعة · القسم: '+x.c+'</p><p>'+x.s+'</p><p class="note">🛡️ ضمان من المحل · 🚚 توصيل لكل المحافظات · ↩️ استبدال خلال 3 أيام إذا بيه عيب</p><button class="buy" data-a="'+x.id+'" data-close>أضف للسلة</button>';show(true,"s")}
+function order(){var n=$("nm").value.trim(),p=$("ph").value.trim(),a=$("ad").value.trim();
+if(!n||p.length<10||!a){$("er").textContent="اكتب الاسم ورقم موبايل صحيح والعنوان.";return}
+var s=sub(),dis=s*st.cp,fee=s>=FREE?0:FEE,t=s-dis+fee,pm=PAY.filter(function(m){return m[0]===st.pay})[0];
+var L=Object.keys(st.cart).map(function(k){return "• "+pid(k).n+" × "+st.cart[k]}).join("\n");
+var msg="طلب جديد من تطبيق SPIDER CENTER\n"+L+"\nالمجموع الفرعي: "+fmt(s)+(dis?"\nالخصم: -"+fmt(dis):"")+"\nالتوصيل: "+(fee?fmt(fee):"مجاني")+"\nالإجمالي: "+fmt(t)+"\nالدفع: "+pm[1]+"\nالاسم: "+n+"\nالموبايل: "+p+"\nالعنوان: "+a;
+var url="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+st.cart={};st.cp=0;count();$("body").innerHTML='<div class="done"><h2>تم تجهيز طلبك ✓</h2><p>اضغط الزر لإرسال الطلب عبر واتساب'+(pm[3]?'. بعدها حوّل المبلغ على <b>'+pm[3]+'</b> وارسل صورة الوصل.':'، وراح نتصل بيك للتأكيد.')+'</p><a class="buy" href="'+url+'" target="_blank" rel="noopener">إرسال الطلب عبر واتساب</a></div>'}
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+if(d.c){st.cat=d.c;home()}
+if(d.v){st.v=d.v;document.querySelectorAll("nav [data-v]").forEach(function(b){b.removeAttribute("aria-current")});t.setAttribute("aria-current","page");home();window.scrollTo(0,0)}
+if(d.h){if(st.wish[d.h])delete st.wish[d.h];else st.wish[d.h]=1;home()}
+if(d.d)detail(pid(d.d));
+if(d.a){st.cart[d.a]=(st.cart[d.a]||0)+1;count();if(d.close)show(false);else{t.textContent="تمت الإضافة ✓";setTimeout(function(){t.textContent="أضف للسلة"},900)}}
+if(d.p){st.cart[d.p]++;cartView();count()}
+if(d.m){if(--st.cart[d.m]<1)delete st.cart[d.m];cartView();count()}
+if(d.cp!==undefined){if($("cc").value.trim().toUpperCase()==="SPIDER10"){st.cp=.1;cartView()}else $("ce").textContent="الكود غير صحيح."}
+if(d.x!==undefined)show(false);
+if(t.id==="nc"){cartView();show(true,"d")}
+if(t.id==="wa")window.open("https://wa.me/"+WA,"_blank");
+if(t.id==="buy")order()});
+document.addEventListener("change",function(e){if(e.target.id==="so"){st.sort=e.target.value;home()}if(e.target.name==="pay"){st.pay=e.target.value;var n=$("nm").value,p=$("ph").value,a=$("ad").value;cartView();$("nm").value=n;$("ph").value=p;$("ad").value=a}});
+$("ov").onclick=function(){show(false)};$("q").addEventListener("input",home);
+home();count();setTimeout(function(){$("splash").classList.add("off")},2000);
+</script>
+</body>
+</html>
